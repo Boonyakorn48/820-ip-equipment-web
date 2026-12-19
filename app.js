@@ -2,7 +2,7 @@
 const equipments = [
     { id: 1, name: "กล้อง Canon EOS R50", category: "กล้อง", status: "available" },
     { id: 2, name: "ขาตั้งกล้อง", category: "กล้อง", status: "borrowed" },
-    { id: 3, name: "โปรเจกเตอร์ Epson", category: "นํา เสนอ", status: "available" },
+    { id: 3, name: "โปรเจกเตอร์ Epson", category: "นําเสนอ", status: "available" },
     { id: 4, name: "ไมโครโฟนไร้สาย", category: "เสียง", status: "available" },
     { id: 5, name: "Arduino Uno Kit", category: "อิเล็กทรอนิกส์", status: "borrowed" },
     { id: 6, name: "โน้ตบุ๊ก", category: "คอมพิวเตอร์", status: "available" },
@@ -43,16 +43,40 @@ grid.replaceChildren(...cards);
 const searchInput = document.querySelector("#search");
 
 function applyFilters() {
-    const keyword = searchInput.value.trim().toLowerCase();
-    const result = equipments.filter((item) =>
-item.name.toLowerCase().includes(keyword));
-    render(result);
+  const keyword = searchInput.value.trim().toLowerCase();
+  const selected = categorySelect.value;
+
+  const result = equipments.filter((item) => {
+    const matchName = item.name.toLowerCase().includes(keyword);
+    const matchCategory = selected === "" || item.category === selected;
+    return matchName && matchCategory;
+  });
+
+  render(result);
+  updateSummary(result);
 }
 
 searchInput.addEventListener("input", applyFilters);
 
-// ---------- เริ่มทํา งาน (ส่วนนี้อยู่ท้ายไฟล์เสมอ) ----------
-applyFilters();
+// ---------- P4: กรองตามหมวด และนับจำนวน ----------
+const categorySelect = document.querySelector("#category");
+const summary = document.querySelector("#summary");
+
+const categories = [...new Set(equipments.map((item) => item.category))];
+
+categories.forEach((name) => {
+  const option = document.createElement("option");
+  option.value = name;
+  option.textContent = name;
+  categorySelect.append(option);
+});
+
+function updateSummary(list) {
+  const available = list.reduce((count, item) => (item.status === "available" ? count + 1 : count),0);
+  summary.textContent = `ว่าง ${available} / ทั้งหมด ${list.length}`;
+}
+
+categorySelect.addEventListener("change", applyFilters);
 
 // ---------- เริ่มทํา งาน (ส่วนนี้อยู่ท้ายไฟล์เสมอ) ----------
 applyFilters();
