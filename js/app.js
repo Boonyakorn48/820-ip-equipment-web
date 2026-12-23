@@ -14,7 +14,7 @@ function showMessage(text, isError = false) {
     grid.replaceChildren(message);
 }
 async function loadEquipments() {
-    showMessage("กํา ลังโหลด...");
+    showMessage("กําลังโหลด...");
     const result = await service.getAll();
     if (result.error !== null || result.data === null) {
         showMessage(result.error ?? "ไม่พบข้อมูล", true);

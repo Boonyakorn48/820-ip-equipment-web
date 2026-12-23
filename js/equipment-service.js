@@ -7,7 +7,7 @@ export class EquipmentService {
         try {
             const response = await fetch(this.url);
             if (!response.ok) {
-                throw new Error(`โหลดข้อมูลไม่สํา เร็จ (HTTP ${response.status})`);
+                throw new Error(`โหลดข้อมูลไม่สําเร็จ (HTTP ${response.status})`);
             }
             const data = await response.json();
             return { data, error: null };
