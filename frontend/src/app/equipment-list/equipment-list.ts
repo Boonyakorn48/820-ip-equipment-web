@@ -30,5 +30,9 @@ export class EquipmentList {
   get availableCount(): number {
     return this.equipments.filter(equipment => equipment.status === 'available').length;
   }
+
+  onAdd(item: Equipment): void {
+    console.log('เพิ่มในรายการยืม:', item.name);
+  }
 }
 
